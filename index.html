@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF9;
+            --surface: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6B6B6B;
+            --accent: #C4A484;
+            --soft-pink: #E8DDD4;
+            --deep-rose: #8B6F5C;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 2;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--soft-pink);
+            color: var(--text-primary);
+        }
+
+        /* ===== Particles ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: particleFade 1.5s ease-out forwards;
+        }
+
+        @keyframes particleFade {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+            100% { transform: scale(0) translate(var(--tx), var(--ty)); opacity: 0; }
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+
+        /* ===== Common ===== */
+        section {
+            padding: 120px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .chapter {
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .chapter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chapter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .chapter-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        .chapter-text {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            color: var(--text-secondary);
+            line-height: 2.2;
+        }
+
+        .chapter-text p {
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            position: relative;
+            cursor: default;
+            transition: color 0.3s ease;
+        }
+
+        .highlight:hover {
+            color: var(--deep-rose);
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--soft-pink);
+            margin: 80px auto;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            position: relative;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--soft-pink) 0%, transparent 70%);
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+        }
+
+        .hero-ornament {
+            width: 50px;
+            height: 1px;
+            background: var(--accent);
+            margin: 0 auto 50px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 12vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        .hero-title span {
+            display: block;
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 400;
+            margin-top: 20px;
+            color: var(--text-secondary);
+        }
+
+        .hero-line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--soft-pink), transparent);
+            margin: 50px auto;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease-out 1.2s both;
+        }
+
+        .scroll-hint-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* ===== Letter ===== */
+        .letter-section {
+            background: var(--surface);
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .letter-card {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .letter-card .chapter-title {
+            margin-bottom: 50px;
+        }
+
+        .letter-content {
+            text-align: left;
+        }
+
+        .letter-content p {
+            font-size: clamp(1.05rem, 2vw, 1.15rem);
+            line-height: 2.4;
+            margin-bottom: 28px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .letter-content p.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 60px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.8s ease 0.5s;
+        }
+
+        .letter-signature.visible {
+            opacity: 1;
+        }
+
+        /* ===== Quiz ===== */
+        .quiz-section {
+            background: var(--bg);
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .quiz-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 80px;
+        }
+
+        .quiz-intro .chapter-text {
+            margin-top: 20px;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .quiz-item {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .quiz-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quiz-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(139, 111, 92, 0.12);
+            border-color: var(--soft-pink);
+        }
+
+        .quiz-question {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            line-height: 1.6;
+        }
+
+        .quiz-question::before {
+            content: 'Q';
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 600;
+            min-width: 24px;
+        }
+
+        .quiz-input-area {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-item.input-mode .quiz-input-area {
+            display: block;
+        }
+
+        .quiz-item.completed .quiz-input-area {
+            display: none;
+        }
+
+        .quiz-item.completed .quiz-compare {
+            display: block;
+        }
+
+        .quiz-item:not(.input-mode):not(.completed):hover .quiz-input-area {
+            display: block;
+        }
+
+        .quiz-input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--soft-pink);
+            border-radius: 12px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            resize: none;
+            transition: all 0.3s ease;
+            background: #FAFAF9;
+        }
+
+        .quiz-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(196, 164, 132, 0.15);
+        }
+
+        .quiz-input::placeholder {
+            color: #BDBDBD;
+        }
+
+        .quiz-submit {
+            margin-top: 12px;
+            padding: 12px 28px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            float: right;
+        }
+
+        .quiz-submit:hover {
+            background: var(--deep-rose);
+            transform: scale(1.02);
+        }
+
+        .quiz-compare {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .quiz-answer-mom,
+        .quiz-answer-child {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .quiz-answer-mom {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, #F5E6D8 100%);
+        }
+
+        .quiz-answer-child {
+            background: #F8F8F8;
+        }
+
+        .quiz-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .quiz-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .quiz-answer-mom .quiz-text {
+            font-style: italic;
+        }
+
+        .quiz-hint {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .quiz-edit {
+            font-size: 0.8rem;
+            color: var(--accent);
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .quiz-edit:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline-section {
+            background: var(--surface);
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .timeline-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 100px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--soft-pink) 10%, var(--soft-pink) 90%, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 50px);
+            position: relative;
+            margin-bottom: 70px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 50px);
+            transform: translateX(30px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--surface);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-node {
+            background: var(--accent);
+            transform: translateX(-50%) scale(1.4);
+        }
+
+        .timeline-content {
+            max-width: 320px;
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .timeline-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ===== Recipe ===== */
+        .recipe-section {
+            background: var(--bg);
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .recipe-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 80px;
+        }
+
+        .recipe-header .chapter-text {
+            margin-top: 20px;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .recipe-card {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .recipe-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(139, 111, 92, 0.15);
+        }
+
+        .recipe-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .recipe-body {
+            padding: 30px;
+        }
+
+        .recipe-emoji {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .recipe-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .recipe-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .recipe-memory {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--soft-pink);
+            font-size: 0.9rem;
+            color: var(--deep-rose);
+            font-style: italic;
+        }
+
+        /* ===== Gallery ===== */
+        .gallery-section {
+            background: var(--surface);
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 80px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .gallery-bg {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--accent) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-bg {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--deep-rose) 100%);
+        }
+
+        .gallery-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .gallery-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .gallery-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ===== Lightbox ===== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 85vh;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            opacity: 1;
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 20px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+        }
+
+        .lightbox-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-counter {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ===== Promises ===== */
+        .promises-section {
+            background: linear-gradient(to bottom, var(--bg), var(--soft-pink));
+            max-width: none;
+            padding: 150px 24px;
+        }
+
+        .promises-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 80px;
+        }
+
+        .promises-header .chapter-text {
+            margin-top: 20px;
+        }
+
+        .wishes-group {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .wishes-group-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .promises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .promise-item {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .promise-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .promise-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(139, 111, 92, 0.12);
+        }
+
+        .promise-item.done {
+            background: linear-gradient(135deg, #f5f5f5 0%, #eaeaea 100%);
+        }
+
+        .promise-item.done .promise-check {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .promise-item.done .promise-check svg {
+            opacity: 1;
+        }
+
+        .promise-check {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .promise-check svg {
+            width: 13px;
+            height: 13px;
+            fill: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .promise-text {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .promise-item.done .promise-text {
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .promises-save-notice {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        /* ===== Signature ===== */
+        .signature-section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            text-align: center;
+            padding: 120px 24px;
+            position: relative;
+        }
+
+        .signature-section::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--soft-pink) 0%, transparent 70%);
+            opacity: 0.4;
+        }
+
+        .signature-content {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .signature-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .signature-heart {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 50px;
+        }
+
+        .signature-heart svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--deep-rose);
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        .signature-text {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .signature-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .signature-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            letter-spacing: 4px;
+        }
+
+        .signature-decoration {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .signature-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+        }
+
+        .signature-dot:nth-child(2) {
+            background: var(--accent);
+        }
+
+        /* ===== Music Control ===== */
+        .music-control {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 56px;
+            height: 56px;
+            background: var(--surface);
+            border: 1px solid var(--soft-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .music-control:hover {
+            background: var(--soft-pink);
+            transform: scale(1.08);
+        }
+
+        .music-control svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--text-secondary);
+            transition: fill 0.3s ease;
+        }
+
+        .music-control:hover svg {
+            fill: var(--text-primary);
+        }
+
+        .music-control.playing {
+            background: var(--accent);
+            border-color: var(--accent);
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        .music-control.playing svg {
+            fill: white;
+        }
+
+        .music-control.not-started {
+            animation: musicBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(196, 164, 132, 0.3); }
+            50% { box-shadow: 0 4px 30px rgba(196, 164, 132, 0.6); }
+        }
+
+        @keyframes musicBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 20px;
+            }
+
+            .gallery-grid,
+            .quiz-grid,
+            .recipe-grid,
+            .promises-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 50px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-node {
+                left: 15px;
+            }
+
+            .music-control {
+                bottom: 20px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-ornament"></div>
+            <p class="hero-subtitle"> 2026/05/10 亲爱的张波女士节日快乐</p>
+            <h1 class="hero-title">
+                Happy Mother's Day
+                <span>妈妈，节日快乐</span>
+            </h1>
+            <div class="hero-line"></div>
+        </div>
+        <div class="scroll-hint">
+            <span>向下划动</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <!-- Letter -->
+    <section class="letter-section">
+        <div class="letter-card chapter" data-chapter>
+            <div class="chapter-number">Chapter 01 · 写给你</div>
+            <h2 class="chapter-title">亲爱的妈妈</h2>
+            <div class="letter-content chapter-text">
+                <p>亲爱的张波女士，提笔给你写这段话时，窗外阳光暖暖的。从小到大，你给我的爱一直都是这样，平淡又踏实，从来没变过。</p>
+                <p>小时候，你就给我最好的，最好的衣服，最好的玩具，最好的教育，最好的陪伴。</p>
+                <p>长大后，我才慢慢读懂，<span class="highlight">你为我付出了多少</span>。你把青春给了我，把岁月留给了自己，却从不抱怨。</p>
+                <p>妈妈，谢谢你。谢谢你教会我如何去爱，如何坚强，如何在这个世界勇敢前行。</p>
+                <p>今天，我想大声告诉你：<strong>我爱你，永远爱你</strong>。愿时光慢些走，愿你被岁月温柔以待。</p>
+                <p>妈妈，节日快乐！</p>
+                <p><strong>默契问答的每一道题都要好好答哦</strong></p>
+            </div>
+            <div class="letter-signature">— 永远爱你的宋能能</div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="quiz-section">
+        <div class="quiz-intro chapter" data-chapter>
+            <div class="chapter-number">Chapter 02 · 默契测试</div>
+            <h2 class="chapter-title">我们之间的默契</h2>
+            <p class="chapter-text">点击卡片，写下你的答案，看看我们有多默契!（只有一次机会）</p>
+        </div>
+        <div class="quiz-grid">
+            <div class="quiz-item" data-quiz data-question="1">
+                <div class="quiz-question">你最常对我说的一句话是什么？</div>
+                <div class="quiz-input-area">
+                    <textarea class="quiz-input" placeholder="请写下你的答案..." rows="3"></textarea>
+                    <button class="quiz-submit">提交答案</button>
+                </div>
+                <div class="quiz-compare">
+                    <div class="quiz-answer-mom">
+                        <span class="quiz-label">妈妈的答案：</span>
+                        <span class="quiz-text"></span>
+                    </div>
+                    <div class="quiz-answer-child">
+                        <span class="quiz-label">宋能能的答案：</span>
+                        <span class="quiz-text">加油吧亲爱的大姑娘！早点休息早点睡</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-item" data-quiz data-question="2">
+                <div class="quiz-question">你最爱吃的菜是什么？</div>
+                <div class="quiz-input-area">
+                    <textarea class="quiz-input" placeholder="请写下你的答案..." rows="3"></textarea>
+                    <button class="quiz-submit">提交答案</button>
+                </div>
+                <div class="quiz-compare">
+                    <div class="quiz-answer-mom">
+                        <span class="quiz-label">妈妈的答案：</span>
+                        <span class="quiz-text"></span>
+                    </div>
+                    <div class="quiz-answer-child">
+                        <span class="quiz-label">宋能能的答案：</span>
+                        <span class="quiz-text">必须是红烧排骨！！披萨！！饼饼饼！！最近红心芭乐也微微上榜</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-item" data-quiz data-question="3">
+                <div class="quiz-question">你以后想做什么？</div>
+                <div class="quiz-input-area">
+                    <textarea class="quiz-input" placeholder="请写下你的答案..." rows="3"></textarea>
+                    <button class="quiz-submit">提交答案</button>
+                </div>
+                <div class="quiz-compare">
+                    <div class="quiz-answer-mom">
+                        <span class="quiz-label">妈妈的答案：</span>
+                        <span class="quiz-text"></span>
+                    </div>
+                    <div class="quiz-answer-child">
+                        <span class="quiz-label">宋能能的答案：</span>
+                        <span class="quiz-text">开一间自己的咖啡厅，里面是美丽又香香的花，然后周游世界！但必须旁边有我</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-item" data-quiz data-question="4">
+                <div class="quiz-question">你什么时候最开心？</div>
+                <div class="quiz-input-area">
+                    <textarea class="quiz-input" placeholder="请写下你的答案..." rows="3"></textarea>
+                    <button class="quiz-submit">提交答案</button>
+                </div>
+                <div class="quiz-compare">
+                    <div class="quiz-answer-mom">
+                        <span class="quiz-label">妈妈的答案：</span>
+                        <span class="quiz-text"></span>
+                    </div>
+                    <div class="quiz-answer-child">
+                        <span class="quiz-label">宋能能的答案：</span>
+                        <span class="quiz-text">1.和我待在一起时2.看到我努力学习时3.姥姥健康的时候4.我们一大家都很幸福时</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-item" data-quiz data-question="5">
+                <div class="quiz-question">如果用一句话形容自己？</div>
+                <div class="quiz-input-area">
+                    <textarea class="quiz-input" placeholder="请写下你的答案..." rows="3"></textarea>
+                    <button class="quiz-submit">提交答案</button>
+                </div>
+                <div class="quiz-compare">
+                    <div class="quiz-answer-mom">
+                        <span class="quiz-label">妈妈的答案：</span>
+                        <span class="quiz-text"></span>
+                    </div>
+                    <div class="quiz-answer-child">
+                        <span class="quiz-label">我想对你说：</span>
+                        <span class="quiz-text">哎呀只言片语说不完啊，那我就简单说说吧！
+                            其实小的时候我根本不理解你为什么对我这么严，我还不喜欢你来着，嘿嘿，
+                            但我后来知道你只是刀子嘴豆腐心，尤其是你和我生完气之后会偷偷的去看我然后亲我，我都知道。
+                            之前我叛逆期特别犟的时候我们也没少吵架，幸好现在我们两个都学会了如何正确表达爱。
+                            希望我们以后永远可以像朋友一样相处，敞开心扉，不论是开心还是难过，都愿意倾听对方。
+                            等你100岁我80岁的时候，我带你俩骑老头乐环游世界!！</span>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="quiz-hint">💝 点击卡片写下答案看看咱俩的默契度</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="timeline-header chapter" data-chapter>
+            <div class="chapter-number">Chapter 03 · 时光轴</div>
+            <h2 class="chapter-title">我们走过的岁月</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2005</div>
+                    <div class="timeline-text">那一年，你成为了妈妈。这是你一生中最辛苦最勇敢的决定，也是我生命的起点</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-text">我迈出人生第一步，扑向你的怀抱。那你是第一次带我去北京看了外面的世界</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-text">第一次背上书包，你说我特别闯荡，你担心的回头看我，但我却笑呵呵的向你摆手</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-text">上大学了，你发了一条朋友圈说开始900公里的思念，明明你是笑着走的，但看来你有在车上偷偷哭鼻子</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-text">临近毕业了，我真的要去杭漂吗，希望你不要担心我哦，我会成功的</div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Today</div>
+                    <div class="timeline-text">今天，我想把所有的爱告诉你：我爱你，妈妈。愿你永远健康、快乐、幸福。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section">
+        <div class="gallery-header chapter" data-chapter>
+            <div class="chapter-number">Chapter 04 · 定格瞬间</div>
+            <h2 class="chapter-title">记忆里的光</h2>
+            <p class="chapter-text">有些瞬间值得被永远珍藏，每一张照片背后都是一个温暖的故事。点击查看照片。</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-img="compressed/img/LPWC9319.jpg" data-caption="珠海">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">👶</div>
+                    <h3 class="gallery-title">珠海</h3>
+                    <p class="gallery-desc">美丽的双人行</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-img="compressed/img/北环.jpg" data-caption="希望你永远开心">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">🚶‍♀️</div>
+                    <h3 class="gallery-title">希望你永远开心</h3>
+                    <p class="gallery-desc">非常美丽而灿烂的照片</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-img="compressed/img/1.jpg" data-caption="生日那天">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">🎂</div>
+                    <h3 class="gallery-title">生日那天</h3>
+                    <p class="gallery-desc">你总是记得我的每一个生日</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-img="compressed/img/上迪.jpg" data-caption="旅行时光">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">✈️</div>
+                    <h3 class="gallery-title">旅行时光</h3>
+                    <p class="gallery-desc">第一次去迪士尼</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-img="compressed/img/IMG_0208.jpg" data-caption="家的模样">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">🏠</div>
+                    <h3 class="gallery-title">家的模样</h3>
+                    <p class="gallery-desc">有你在的地方就是家</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-img="compressed/img/VGED5638.jpg" data-caption="永远在一起">
+                <div class="gallery-bg">
+                    <div class="gallery-icon">❤️</div>
+                    <h3 class="gallery-title">永远在一起</h3>
+                    <p class="gallery-desc">我们仨永远在一起！！！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <img src="" alt="" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <div class="lightbox-nav">
+                <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+                <span class="lightbox-counter" id="lightboxCounter"></span>
+                <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishes -->
+    <section class="promises-section">
+        <div class="promises-header chapter" data-chapter>
+            <div class="chapter-number">Chapter 05 · 心愿清单</div>
+            <h2 class="chapter-title">妈妈的心愿</h2>
+            <p class="chapter-text">勾选你想做的事情，以及你希望我做些什么。我会认真看的！</p>
+        </div>
+
+        <div class="wishes-group">
+            <h3 class="wishes-group-title">💭 你想做的事</h3>
+            <div class="promises-grid">
+                <div class="promise-item" data-wish="mom" data-id="m1">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">退休！！来场疯狂的旅行</p>
+                </div>
+                <div class="promise-item" data-wish="mom" data-id="m2">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">想学点新东西，比如全面了解手机使用</p>
+                </div>
+                <div class="promise-item" data-wish="mom" data-id="m3">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">想和老朋友聚一聚</p>
+                </div>
+                <div class="promise-item" data-wish="mom" data-id="m4">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">想好好的休息一天，爱你老己</p>
+                </div>
+                 <div class="promise-item" data-wish="mom" data-id="m4">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">想要姥姥健健康康</p>
+                </div>
+                 <div class="promise-item" data-wish="mom" data-id="m4">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">想要我们所有都幸福快乐</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="wishes-group">
+            <h3 class="wishes-group-title">💝 妈妈希望我做</h3>
+            <div class="promises-grid">
+                <div class="promise-item" data-wish="child" data-id="c1">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">多给家里打电话，聊聊近况</p>
+                </div>
+                <div class="promise-item" data-wish="child" data-id="c2">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">按时吃饭，别熬夜，照顾好身体</p>
+                </div>
+                <div class="promise-item" data-wish="child" data-id="c3">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">扯什么扯，赶紧考过四级！</p>
+                </div>
+                <div class="promise-item" data-wish="child" data-id="c4">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">让女儿去看一场她喜欢了十年的防弹少年团演唱会！！！！！</p>
+                </div>
+                <div class="promise-item" data-wish="child" data-id="c5">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">还扯！赶紧去杭州给我实习</p>
+                </div>
+                <div class="promise-item" data-wish="child" data-id="c6">
+                    <div class="promise-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                    <p class="promise-text">要多多多多多多的爱我~</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Signature -->
+    <section class="signature-section">
+        <div class="signature-content" data-chapter>
+            <div class="signature-heart">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <p class="signature-text">Thank you for everything, Mom.<br>I love you today and always.</p>
+            <p class="signature-name">— 永远爱你的宋能能,2026.5.10</p>
+            <p class="signature-date">MOTHER'S DAY · 2026</p>
+            <div class="signature-decoration">
+                <div class="signature-dot"></div>
+                <div class="signature-dot"></div>
+                <div class="signature-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl" title="播放/暂停背景音乐">
+        <svg viewBox="0 0 24 24" id="musicIcon">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto" playsinline webkit-playsinline></audio>
+
+    <script>
+        // ===== Particles =====
+        const particlesContainer = document.getElementById('particlesContainer');
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 100 + 50;
+            particle.style.cssText = `
+                left: ${x}px;
+                top: ${y}px;
+                --tx: ${Math.cos(angle) * distance}px;
+                --ty: ${Math.sin(angle) * distance}px;
+            `;
+            particlesContainer.appendChild(particle);
+            setTimeout(() => particle.remove(), 1500);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.music-control')) return;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createParticle(e.clientX, e.clientY), i * 30);
+            }
+        });
+
+        // ===== Scroll Animations =====
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-chapter], .quiz-item, .recipe-card, .gallery-item, .timeline-item, .promise-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== Quiz Interaction with LocalStorage =====
+        const QUIZ_KEY = 'mamaQuiz2026';
+
+        function loadQuizAnswers() {
+            const saved = localStorage.getItem(QUIZ_KEY);
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        function saveQuizAnswer(questionId, answer) {
+            const answers = loadQuizAnswers();
+            answers[questionId] = answer;
+            localStorage.setItem(QUIZ_KEY, JSON.stringify(answers));
+        }
+
+        function initQuiz() {
+            const savedAnswers = loadQuizAnswers();
+
+            document.querySelectorAll('[data-quiz]').forEach(item => {
+                const questionId = item.dataset.question;
+                const momAnswerSpan = item.querySelector('.quiz-answer-mom .quiz-text');
+                const submitBtn = item.querySelector('.quiz-submit');
+                const input = item.querySelector('.quiz-input');
+
+                // 恢复保存的答案
+                if (savedAnswers[questionId]) {
+                    momAnswerSpan.textContent = savedAnswers[questionId];
+                    item.classList.add('completed');
+                }
+
+                // 提交按钮点击
+                submitBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const answer = input.value.trim();
+                    if (answer) {
+                        momAnswerSpan.textContent = answer;
+                        item.classList.remove('input-mode');
+                        item.classList.add('completed');
+                        saveQuizAnswer(questionId, answer);
+                    }
+                });
+
+                // 点击卡片切换输入模式
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('.quiz-submit')) return;
+                    if (item.classList.contains('completed')) {
+                        // 重新编辑
+                        item.classList.remove('completed');
+                        item.classList.add('input-mode');
+                        input.value = momAnswerSpan.textContent;
+                        input.focus();
+                    } else {
+                        item.classList.add('input-mode');
+                        setTimeout(() => input.focus(), 100);
+                    }
+                });
+            });
+        }
+
+        initQuiz();
+
+        // ===== Letter Animation =====
+        const letterSection = document.querySelector('.letter-section');
+        const letterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const paragraphs = document.querySelectorAll('.letter-content p');
+                    paragraphs.forEach((p, index) => {
+                        setTimeout(() => p.classList.add('visible'), index * 600);
+                    });
+                    setTimeout(() => {
+                        document.querySelector('.letter-signature').classList.add('visible');
+                    }, paragraphs.length * 600 + 300);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        letterObserver.observe(letterSection);
+
+        // ===== Wishes with LocalStorage =====
+        const WISHES_KEY = 'mamaWishes2026';
+
+        function loadWishes() {
+            const saved = localStorage.getItem(WISHES_KEY);
+            return saved ? JSON.parse(saved) : { mom: [], child: [] };
+        }
+
+        function saveWishes() {
+            const wishes = { mom: [], child: [] };
+            document.querySelectorAll('.promise-item.done').forEach(item => {
+                const type = item.dataset.wish;
+                const id = item.dataset.id;
+                if (type && id) {
+                    wishes[type].push(id);
+                }
+            });
+            localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
+        }
+
+        function initWishes() {
+            var saved = loadWishes();
+
+            document.querySelectorAll('.promise-item').forEach(function(item) {
+                var type = item.dataset.wish;
+                var id = item.dataset.id;
+
+                if (saved[type] && saved[type].includes(id)) {
+                    item.classList.add('done');
+                }
+
+                item.addEventListener('click', function() {
+                    item.classList.toggle('done');
+                    saveWishes();
+                });
+            });
+        }
+
+        // ===== Lightbox Gallery =====
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var lightboxCaption = document.getElementById('lightboxCaption');
+        var lightboxClose = document.getElementById('lightboxClose');
+        var lightboxPrev = document.getElementById('lightboxPrev');
+        var lightboxNext = document.getElementById('lightboxNext');
+        var lightboxCounter = document.getElementById('lightboxCounter');
+
+        var currentIndex = 0;
+        var galleryItems = document.querySelectorAll('.gallery-item');
+
+        function showImage(index) {
+            var item = galleryItems[index];
+            lightboxImg.src = item.dataset.img;
+            lightboxImg.alt = item.dataset.caption;
+            lightboxCaption.textContent = item.dataset.caption;
+            lightboxCounter.textContent = (index + 1) + ' / ' + galleryItems.length;
+            currentIndex = index;
+        }
+
+        function openLightbox(index) {
+            showImage(index);
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        galleryItems.forEach(function(item, index) {
+            item.addEventListener('click', function() { openLightbox(index); });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+
+        lightboxPrev.addEventListener('click', function() {
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            showImage(currentIndex);
+        });
+
+        lightboxNext.addEventListener('click', function() {
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            showImage(currentIndex);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxPrev.click();
+            if (e.key === 'ArrowRight') lightboxNext.click();
+        });
+
+        initWishes();
+
+        // ===== Music Control & Auto-play (微信兼容版) =====
+        var musicControl = document.getElementById('musicControl');
+        var bgMusic = document.getElementById('bgMusic');
+        var isPlaying = false;
+
+        // 设置音频源
+        bgMusic.src = 'music/IMG_3224.mp3';
+
+        // 成功播放音乐
+        function onMusicPlay() {
+            isPlaying = true;
+            musicControl.className = 'music-control playing';
+        }
+
+        // 尝试播放
+        function tryPlayMusic() {
+            if (isPlaying) return;
+            bgMusic.currentTime = 0;
+            var p = bgMusic.play();
+            if (p !== undefined) {
+                p.then(onMusicPlay).catch(function() {});
+            }
+        }
+
+        // 页面加载时尝试自动播放
+        tryPlayMusic();
+
+        // 微信内置浏览器特殊处理
+        if (typeof WeixinJSBridge === 'undefined') {
+            document.addEventListener('WeixinJSBridgeReady', function() {
+                WeixinJSBridge.invoke('getNetworkType', {}, function() {
+                    tryPlayMusic();
+                });
+            });
+        } else {
+            WeixinJSBridge.invoke('getNetworkType', {}, function() {
+                tryPlayMusic();
+            });
+        }
+
+        // 任何用户交互都尝试播放（直到成功为止）
+        function playOnInteraction() {
+            if (isPlaying) {
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+                document.removeEventListener('touchend', playOnInteraction);
+                return;
+            }
+            tryPlayMusic();
+        }
+        document.addEventListener('click', playOnInteraction);
+        document.addEventListener('touchstart', playOnInteraction);
+        document.addEventListener('touchend', playOnInteraction);
+
+        // 监听音频实际播放事件
+        bgMusic.addEventListener('playing', function() {
+            onMusicPlay();
+        });
+
+        bgMusic.addEventListener('pause', function() {
+            if (!bgMusic.ended) {
+                isPlaying = false;
+                musicControl.className = 'music-control';
+            }
+        });
+
+        // 音乐控制按钮
+        musicControl.onclick = function(e) {
+            e.stopPropagation();
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                musicControl.className = 'music-control';
+            } else {
+                tryPlayMusic();
+            }
+        };
+
+        // 初始状态：按钮跳动提示可点击
+        if (!isPlaying) {
+            musicControl.className = 'music-control not-started';
+        }
+    </script>
+</body>
+</html>
